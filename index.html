@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>搜索</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='11' cy='11' r='7' fill='none' stroke='%23999' stroke-width='2'/><path d='M16.5 16.5 21 21' stroke='%23999' stroke-width='2' stroke-linecap='round'/></svg>">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .wrap { width: min(90vw, 560px); padding-bottom: 8vh; }
+  form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 54px;
+    padding: 0 20px;
+    border: 1px solid #e6e6e6;
+    border-radius: 27px;
+    background: #fff;
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  form:hover { border-color: #dcdcdc; }
+  form:focus-within {
+    border-color: #cfcfcf;
+    box-shadow: 0 6px 28px rgba(0, 0, 0, .07);
+  }
+  svg { width: 19px; height: 19px; flex: none; color: #bdbdbd; }
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+    color: #111;
+  }
+  input::placeholder { color: #b3b3b3; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <form id="s" role="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M16.5 16.5 21 21" stroke-linecap="round"></path>
+      </svg>
+      <input id="q" type="search" name="q" placeholder="搜索" aria-label="搜索" autofocus>
+    </form>
+  </main>
+<script>
+  const form = document.getElementById('s');
+  const input = document.getElementById('q');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q) { input.focus(); return; }
+    location.href = 'https://www.bing.com/search?q=' + encodeURIComponent(q);
+  });
+
+  // 按 / 直接聚焦搜索框
+  addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== input) {
+      e.preventDefault();
+      input.focus();
+    }
+  });
+</script>
+</body>
+</html>
